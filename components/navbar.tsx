@@ -18,7 +18,6 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // স্ক্রল যদি 10px এর বেশি হয় তবে true হবে
       if (window.scrollY > 10) {
         setIsScrolled(true)
       } else {
@@ -69,7 +68,7 @@ export default function Navbar() {
             ))}
           </div>
           <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <Link href="#" className="text-md font-semibold text-white hover:text-blue-400 transition-colors">
+            <Link href="/login" className="text-md font-semibold text-white hover:text-blue-400 transition-colors">
               Log in <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
