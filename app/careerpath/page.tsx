@@ -46,24 +46,23 @@ export default function CareerPath() {
   };
 
   return (
-    <div className="pt-30 pb-20 md:pt-40 md:pb-56 font-open min-h-screen bg-[#0b0f19] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="max-w-4xl w-full relative isolate overflow-hidden bg-gray-900/50 backdrop-blur-xl border border-gray-800 px-6 pt-12 pb-16 shadow-2xl shadow-fuchsia-800 rounded-md sm:rounded-3xl sm:px-12 md:px-16 ">
-        
-        {/* Background Gradient Effect from your design */}
-        <svg
-          viewBox="0 0 1024 1024"
-          aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -z-10 h-256 w-5xl -translate-x-1/2 -translate-y-1/2 mask-[radial-gradient(closest-side,white,transparent)]"
-        >
-          <circle r={512} cx={512} cy={512} fill="url(#gradient)" fillOpacity="0.5" />
-          <defs>
-            <radialGradient id="gradient">
-              <stop stopColor="#7775D6" />
-              <stop offset={1} stopColor="#E935C1" />
-            </radialGradient>
-          </defs>
-        </svg>
+    <div className="relative isolate pt-30 pb-20 md:pt-40 md:pb-56 font-open min-h-screen bg-[#0b0f19] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center overflow-hidden">
+      
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80 pointer-events-none"
+      >
+        <div
+          style={{
+            clipPath:
+              'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
+          }}
+          className="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-[#ff80b5] to-[#9089fc] opacity-30 sm:left-[calc(50%-30rem)] sm:w-288.75"
+        />
+      </div>
 
+      <div className="max-w-4xl w-full relative bg-gray-900/50 backdrop-blur-xl border border-gray-800 px-6 pt-12 pb-16 shadow-2xl shadow-fuchsia-800 rounded-md sm:rounded-3xl sm:px-12 md:px-16 ">
+        
         {/* Header & Progress */}
         <div className="mb-10 border-b border-gray-400 pb-4 sm:pb-8 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -238,7 +237,7 @@ export default function CareerPath() {
               disabled={!isCurrentStepValid()}
               className={`rounded-md px-5 py-2.5 text-sm font-semibold flex items-center gap-2 transition-all duration-300 ${
                 isCurrentStepValid() 
-                  ? "bg-white text-gray-900 shadow-sm hover:bg-gray-100 cursor-pointer" 
+                  ? "bg-white text-gray-900 shadow-sm hover:bg-gray-200 cursor-pointer" 
                   : "bg-gray-700 text-gray-400 cursor-not-allowed opacity-50"
               }`}
             >

@@ -7,9 +7,9 @@ import Link from 'next/link'
 
 const navigation = [
   { name: 'Home', href: '/' },
-  { name: 'Features', href: '#' },
+  { name: 'Features', href: 'features' },
   { name: 'Career Paths', href: '/careerpath' },
-  { name: 'AI Assessment', href: '#' },
+  { name: 'AI Assessment', href: 'aI-assessmentInfo' },
 ]
 
 export default function Navbar() {
