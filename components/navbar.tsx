@@ -9,7 +9,7 @@ const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Features', href: 'features' },
   { name: 'Career Paths', href: '/careerpath' },
-  { name: 'AI Assessment', href: 'aI-assessmentInfo' },
+  { name: 'AI Assessment', href: 'ai-assessment' },
 ]
 
 export default function Navbar() {
