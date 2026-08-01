@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Open_Sans } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
 
 // ফন্ট কনফিগার করা
 const openSans = Open_Sans({
@@ -33,8 +35,9 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased">
       <body
         className={`${openSans.variable} ${geistSans.variable} ${geistMono.variable} font-sans min-h-full flex flex-col`}
-      >
+      > <Navbar/>
         {children}
+        <Footer/>
       </body>
     </html>
   );

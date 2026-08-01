@@ -7,7 +7,7 @@ import Link from "next/link"
 export default function PageSections() {
 
   return (
-    <div className="bg-gray-900">
+    <div className="bg-gray-900 ">
 
 
       <div className="relative isolate px-6 pt-0 lg:px-8">

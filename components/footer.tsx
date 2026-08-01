@@ -1,5 +1,4 @@
-
-
+import Link from 'next/link';
 
 export default function Footer() {
    const socialLinks = [
@@ -25,63 +24,77 @@ export default function Footer() {
       },
    ];
 
-   const menuSections = [
-      {
-         title: "Services",
-         links: [
-            "Web Development",
-            "Pricing",
-            "Support",
-            "Client Portal",
-            "Resources",
-         ],
-      },
-      {
-         title: "Platforms",
-         links: [
-            "Hubspot",
-            "Integration Services",
-            "Marketing Glossar",
-            "UIPath",
-            "Marketo Integration",
-         ],
-      },
-      {
-         title: "Company",
-         links: ["About us", "Careers", "Blog", "Portfolio"],
-      },
-   ];
+  const menuSections = [
+    {
+      title: "Features",
+      links: [
+        { name: "AI Career Assessment", href: "/careerpath" },
+        { name: "Personalized Roadmaps", href: "#" },
+        { name: "Skill Gap Analysis", href: "#" },
+        { name: "Resume Analyzer", href: "#" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { name: "Tech Domain Guides", href: "#" },
+        { name: "Interview Preparation", href: "#" },
+        { name: "Top CS Universities", href: "#" },
+        { name: "Developer Community", href: "#" },
+      ],
+    },
+    {
+      title: "Project Info",
+      links: [
+        { name: "About the Project", href: "#" },
+        { name: "Documentation", href: "#" },
+        { name: "Meet the Team", href: "#" },
+        { name: "Contact Developers", href: "#" },
+      ],
+    },
+  ];
 
-   const bottomLinks = ["Terms of Service", "Privacy Policy", "Security"];
+   const bottomLinks = [
+    { name: "Terms of Service", href: "#" },
+    { name: "Privacy Policy", href: "#" },
+    { name: "Security", href: "#" }
+  ];
+
+   const currentYear = new Date().getFullYear();
 
    return (
-      <footer className="bg-linear-to-br from-black via-black to-purple-700 pt-16 pb-8 px-4 md:px-8">
+      <footer className="font-open bg-linear-to-br from-[#0b0f19] via-[#0b0f19] to-indigo-950 pt-16 pb-8 px-4 md:px-8 border-t border-gray-800 relative">
+          {/* Subtle top gradient line */}
+          <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-[#7775D6] to-transparent opacity-"></div>
+          
          <div className="max-w-7xl mx-auto">
             <div className="grid min-[1200px]:grid-cols-3 gap-12 xl:gap-16">
                {/* Logo and Socials Column */}
                <div className="min-[1200px]:max-w-sm max-w-lg w-full">
-                  <a
-                     href="#"
-                     className="min-h-12 inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
-                  >
-                     {/* <img
-                        src="https://readymadeui.com/logo-alt.svg"
-                        alt="logo"
-                        className="w-12"
-                     /> */}
-                  </a>
+                  <Link href="/" className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7775D6] rounded">
+                     <div className="-m-1.5 p-1.5 flex items-center gap-2">
+                        <svg className="w-8 h-8 text-[#7775D6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span className="text-2xl font-bold text-white tracking-tight">CareerAI</span>
+                     </div>
+                  </Link>
 
-                  <ul className="flex flex-wrap gap-6 mt-6">
-                     {socialLinks.map((social) => (
+                  <p className="mt-6 text-sm leading-6 text-slate-400 max-w-xs text-pretty">
+                     Your personalized AI guide to navigate the vast world of tech careers. Discover, learn, and grow.
+                  </p>
+
+                  <ul className="flex flex-wrap gap-4 mt-8">
+                     {socialLinks.map( ( social ) => (
                         <li key={social.label}>
                            <a
                               href="#"
-                              className="flex items-center bg-neutral-900 w-8 h-8 p-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                              className="flex items-center bg-slate-800/50 hover:bg-[#7775D6] hover:-translate-y-1 w-9 h-9 p-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7775D6] transition-all duration-300"
                               aria-label={social.label}
                            >
                               <svg
                                  xmlns="http://www.w3.org/2000/svg"
-                                 className="size-full fill-slate-50"
+                                 className="size-full fill-slate-300 transition-colors"
                                  viewBox={social.viewBox}
                                  aria-hidden="true"
                               >
@@ -89,52 +102,52 @@ export default function Footer() {
                               </svg>
                            </a>
                         </li>
-                     ))}
+                     ) )}
                   </ul>
                </div>
 
                {/* Links Grid Column */}
                <div className="min-[1200px]:col-span-2 grid grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-6 sm:gap-x-8">
-                  {menuSections.map((section) => (
-                     <div key={section.title} className="space-y-6">
-                        <h3 className="text-slate-50 text-sm font-semibold">
+                  {menuSections.map( ( section ) => (
+                     <div key={section.title} className="space-y-6 ">
+                        <h3 className="text-white text-sm font-semibold tracking-wider uppercase">
                            {section.title}
                         </h3>
-                        <ul className="space-y-4 text-sm text-slate-400 font-normal">
-                           {section.links.map((link) => (
-                              <li key={link}>
-                                 <a
-                                    href="#"
-                                    className="hover:text-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded transition-all"
+                        <ul className="space-y-4 text-sm text-slate-400 font-normal ">
+                           {section.links.map( ( link ) => (
+                              <li key={link.name}>
+                                 <Link
+                                    href={link.href}
+                                    className="hover:text-[#7b79cf]  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7775D6] rounded transition-colors "
                                  >
-                                    {link}
-                                 </a>
+                                    {link.name}
+                                 </Link>
                               </li>
-                           ))}
+                           ) )}
                         </ul>
                      </div>
-                  ))}
+                  ) )}
                </div>
             </div>
 
-            <hr className="my-8 border-neutral-700" />
+            <hr className="my-10 border-gray-800" />
 
             {/* Footer Bottom */}
-            <div className="flex flex-wrap gap-4 flex-col md:flex-row">
-               <ul className="flex flex-wrap gap-4 text-sm text-slate-400 font-normal">
-                  {bottomLinks.map((link) => (
-                     <li key={link}>
-                        <a
-                           href="#"
-                           className="hover:text-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded transition-all"
+            <div className="flex flex-wrap gap-4 flex-col md:flex-row items-center justify-between">
+               <ul className="flex flex-wrap gap-6 text-sm text-slate-400 font-normal">
+                  {bottomLinks.map( ( link ) => (
+                     <li key={link.name}>
+                        <Link
+                           href={link.href}
+                           className="hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7775D6] rounded transition-colors"
                         >
-                           {link}
-                        </a>
+                           {link.name}
+                        </Link>
                      </li>
-                  ))}
+                  ) )}
                </ul>
-               <p className="text-slate-400 text-sm md:ml-auto">
-                  © ReadymadeUI. All rights reserved.
+               <p className="text-slate-500 text-sm">
+                  &copy; {currentYear} Career Compass AI. All rights reserved.
                </p>
             </div>
          </div>
