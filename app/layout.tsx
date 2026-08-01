@@ -31,7 +31,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      {/* ফন্টের ভেরিয়েবলগুলো body ট্যাগে যুক্ত করা হলো */}
       <body
         className={`${openSans.variable} ${geistSans.variable} ${geistMono.variable} font-sans min-h-full flex flex-col`}
       >

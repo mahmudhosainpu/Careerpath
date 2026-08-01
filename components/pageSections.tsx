@@ -26,8 +26,8 @@ export default function PageSections() {
 
         <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
 
-          <div className="text-center">
-            <h1 className="text-5xl font-semibold tracking-tight text-balance text-white sm:text-7xl">
+          <div className="text-center ">
+            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-balance text-white md:text-7xl">
               Discover Your Ideal Career Path with AI
             </h1>
 
@@ -39,13 +39,10 @@ export default function PageSections() {
 
 
             <Link href={"/careerpath"} className="font-open relative inline-flex items-center justify-center p-[1.5px] rounded-full mt-6 group overflow-hidden duration-300 hover:shadow-lg shadow-mauve-600">
-              {/* Gradient Border Layer */}
               <span className="absolute inset-0 bg-linear-to-r from-[#7775D6] to-[#E935C1] rounded-full"></span>
-              {/* Blur effect behind the text (optional subtle glow) */}
               <span className="absolute inset-0 bg-linear-to-r from-[#7775D6]/30 to-[#E935C1]/30 blur-md rounded-full group-hover:blur-lg transition-all duration-300"></span>
-              {/* Inner Background (Glassmorphism effect) & Text Layer */}
-              <span className="relative inline-flex items-center gap-2 bg-[#0b0f19]/80 backdrop-blur-md text-white px-16 py-3 rounded-full text-2xl font-medium transition-all duration-300 group-hover:bg-[#0b0f19]/60">
-                <span>Find Our Career Path</span>
+              <span className="relative inline-flex items-center gap-2 bg-[#0b0f19]/80 backdrop-blur-md text-white px-6 sm:px-16 py-3 rounded-full sm:text-2xl font-medium transition-all duration-300 group-hover:bg-[#0b0f19]/60">
+                <span>Find Your Career Path</span>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>

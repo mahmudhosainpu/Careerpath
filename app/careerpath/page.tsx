@@ -47,13 +47,13 @@ export default function CareerPath() {
 
   return (
     <div className="font-open min-h-screen bg-[#0b0f19] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="max-w-4xl w-full relative isolate overflow-hidden bg-gray-900/50 backdrop-blur-xl border border-gray-800 px-6 pt-12 pb-16 shadow-2xl sm:rounded-3xl sm:px-12 md:px-16">
+      <div className="max-w-4xl w-full relative isolate overflow-hidden bg-gray-900/50 backdrop-blur-xl border border-gray-800 px-6 pt-12 pb-16 shadow-2xl shadow-fuchsia-800 rounded-md sm:rounded-3xl sm:px-12 md:px-16 ">
         
         {/* Background Gradient Effect from your design */}
         <svg
           viewBox="0 0 1024 1024"
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -z-10 h-[1024px] w-[1024px] -translate-x-1/2 -translate-y-1/2 mask-[radial-gradient(closest-side,white,transparent)]"
+          className="absolute top-1/2 left-1/2 -z-10 h-256 w-5xl -translate-x-1/2 -translate-y-1/2 mask-[radial-gradient(closest-side,white,transparent)]"
         >
           <circle r={512} cx={512} cy={512} fill="url(#gradient)" fillOpacity="0.5" />
           <defs>
@@ -65,12 +65,12 @@ export default function CareerPath() {
         </svg>
 
         {/* Header & Progress */}
-        <div className="mb-10 border-b border-gray-700/50 pb-8 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="mb-10 border-b border-gray-400 pb-4 sm:pb-8 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-[26px] sm:text-3xl font-semibold tracking-tight text-white md:text-4xl">
               Tech Career Assessment
             </h2>
-            <p className="mt-2 text-lg text-gray-300">
+            <p className="mt-2 sm:text-lg text-gray-300">
               For Computer Science & Engineering Students
             </p>
           </div>
@@ -109,13 +109,13 @@ export default function CareerPath() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-3">Programming Languages you know (Select multiple) <span className="text-red-400">*</span></label>
-                  <div className="flex flex-wrap gap-3">
+                  <label className="block text-sm font-medium text-gray-300 mb-3 -mt-3 sm:mt-0">Programming Languages you know (Select multiple) <span className="text-red-400">*</span></label>
+                  <div className="flex flex-wrap gap-1 sm:gap-3">
                     {programmingLanguages.map((lang) => (
                       <button
                         key={lang}
                         onClick={() => handleLanguageToggle(lang)}
-                        className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
+                        className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 border ${
                           formData.languages.includes(lang)
                             ? "bg-[#7775D6]/20 text-white border-[#7775D6] shadow-[0_0_15px_rgba(119,117,214,0.3)]"
                             : "bg-[#0b0f19] text-gray-300 border-gray-700 hover:border-gray-500 hover:bg-gray-800"
@@ -197,7 +197,7 @@ export default function CareerPath() {
           {/* Step 4: Review */}
           {currentStep === 4 && (
             <div className="animate-in fade-in zoom-in-95 duration-500 text-center py-8">
-              <div className="inline-flex items-center justify-center h-20 w-20 rounded-full bg-gradient-to-tr from-[#7775D6] to-[#E935C1] mb-6 shadow-xl">
+              <div className="inline-flex items-center justify-center h-20 w-20 rounded-full bg-linear-to-tr from-[#7775D6] to-[#E935C1] mb-6 shadow-xl">
                 <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
@@ -249,8 +249,8 @@ export default function CareerPath() {
               onClick={() => alert("Backend API integration will happen here!")}
               className="relative inline-flex items-center cursor-pointer justify-center p-[1.5px] rounded-full group overflow-hidden"
             >
-              <span className="absolute inset-0 bg-gradient-to-r from-[#7775D6] to-[#E935C1] rounded-full"></span>
-              <span className="absolute inset-0 bg-gradient-to-r from-[#7775D6]/30 to-[#E935C1]/30 blur-md rounded-full group-hover:blur-lg transition-all duration-300"></span>
+              <span className="absolute inset-0 bg-linear-to-r from-[#7775D6] to-[#E935C1] rounded-full"></span>
+              <span className="absolute inset-0 bg-linear-to-r from-[#7775D6]/30 to-[#E935C1]/30 blur-md rounded-full group-hover:blur-lg transition-all duration-300"></span>
               <span className="relative inline-flex items-center gap-2 bg-[#0b0f19]/90 backdrop-blur-md text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 group-hover:bg-[#0b0f19]/70">
                 Generate AI Roadmap
               </span>
