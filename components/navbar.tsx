@@ -9,6 +9,7 @@ const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Features', href: 'features' },
   { name: 'Career Paths', href: '/careerpath' },
+    { name: 'Courses', href: '/courses' },
   { name: 'AI Assessment', href: 'ai-assessment' },
 ]
 
