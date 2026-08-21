@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlayCircle, BookOpen } from "lucide-react";
 
-const bannerImage = "/data/banner.jpg";
+const bannerImage = "/banner.jpg";
 
 export default function Courses() {
   const courses = [
@@ -98,7 +98,7 @@ export default function Courses() {
             >
               {/* Image Section */}
               <div className="p-6 pb-0">
-                <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden bg-gray-900 border border-gray-800">
+                <div className="relative aspect-video w-full rounded-lg overflow-hidden bg-gray-900 border border-gray-800">
                     <div className="absolute inset-0 flex items-center justify-center text-gray-600 font-medium z-0">
                         Image Loading...
                     </div>
