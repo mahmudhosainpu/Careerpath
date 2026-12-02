@@ -140,9 +140,9 @@ export default function LoginPage() {
 
         {/* Footer */}
         <p className="mt-8 text-center text-sm text-gray-400">
-          {` Don't`} have an account?{" "}
+          {` Don't`} have an account? {" "}
           <Link href="/register" className="font-semibold text-[#7775D6] hover:text-[#E935C1] transition-colors">
-            Sign up for free
+            Sign Up
           </Link>
         </p>
 
