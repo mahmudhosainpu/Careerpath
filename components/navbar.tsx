@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Dialog, DialogPanel } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import Link from 'next/link'
+import { signOut, useSession } from 'next-auth/react'
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -19,6 +20,12 @@ export default function Navbar() {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState( false )
   const [isScrolled, setIsScrolled] = useState( false )
+  const session = useSession()
+ 
+
+  const handleLogOut = async () => {
+    await signOut({redirectTo: "/"})
+  }
 
   useEffect( () => {
     const handleScroll = () => {
@@ -87,18 +94,23 @@ export default function Navbar() {
         </div>
 
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <Link
+          {session?.data?.user ? <button className='text-md font-semibold 
+          text-white cursor-pointer' 
+          onClick={handleLogOut}
+          >
+            sign out
+          </button> :  <Link
             href="/login"
             className={`text-md font-semibold transition-colors ${isActive( '/login' ) ? 'text-blue-400' : 'text-white hover:text-blue-400'
               }`}
           >
             Log in <span aria-hidden="true">&rarr;</span>
-          </Link>
+          </Link>  }
         </div>
       </nav>
 
       {/* Mobile Navigation */}
-      <Dialog open={mobileMenuOpen} onClose={setMobileMenuOpen} className="lg:hidden">
+      <Dialog open={mobileMenuOpen} onClose={setMobileMenuOpen} className="lg:hidden"> 
         <div className="fixed inset-0 z-50" />
         <DialogPanel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-[#0b0f19]/95 backdrop-blur-sm p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
           <div className="flex items-center justify-between">
@@ -138,14 +150,18 @@ export default function Navbar() {
                 } )}
               </div>
               <div className="py-6">
-                <Link
-                  href="/login"
-                  onClick={() => setMobileMenuOpen( false )}
-                  className={`-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold transition-colors ${isActive( '/login' ) ? 'text-blue-400 bg-gray-800/60' : 'text-white hover:bg-gray-800 hover:text-blue-400'
-                    }`}
-                >
-                  Log in
-                </Link>
+              {session?.data?.user ? <button className='text-md font-semibold 
+          text-white cursor-pointer' 
+          onClick={handleLogOut}
+          >
+            sign out
+          </button> :  <Link
+            href="/login"
+            className={`text-md font-semibold transition-colors ${isActive( '/login' ) ? 'text-blue-400' : 'text-white hover:text-blue-400'
+              }`}
+          >
+            Log in <span aria-hidden="true">&rarr;</span>
+          </Link>  }
               </div>
             </div>
           </div>

@@ -1,7 +1,12 @@
 import PageSections from "@/components/pageSections";
 import Courses from "./courses/page";
+import { auth } from "@/auth";
 
-export default function Home() {
+export default async function Home() {
+
+  const session = await auth()
+ 
+    
   return (
     <div className="">
       
