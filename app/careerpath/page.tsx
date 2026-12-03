@@ -8,6 +8,11 @@ export default function CareerPath() {
   const [currentStep, setCurrentStep] = useState(1);
   const totalSteps = 4;
 
+  // ===== নতুন: রেজাল্টের জন্য state =====
+  const [result, setResult] = useState<{ career: string; probability: number }[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
   const [formData, setFormData] = useState({
     semester: "",
     languages: [] as string[],
@@ -102,6 +107,41 @@ export default function CareerPath() {
 
   const prevStep = () => {
     if (currentStep > 1) setCurrentStep(currentStep - 1);
+  };
+
+  // ===== নতুন: Submit চাপলে মডেলকে ডাকার function =====
+  const handleSubmit = async () => {
+    if (!isCurrentStepValid()) return;
+    setLoading(true);
+    setError("");
+    setResult(null);
+    try {
+      const res = await fetch("/api/career-predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          semester: formData.semester,
+          domain: formData.domain,
+          career_goal: formData.careerGoal,
+          focus: formData.focus,
+          time_commitment: formData.timeCommitment,
+          english_proficiency: formData.englishProficiency,
+          languages: formData.languages,
+          core_subjects: formData.coreSubjects,
+          tools_and_docs: formData.toolsAndDocs,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Something went wrong");
+
+      const top3 = data.top3 as { career: string; probability: number }[];
+      // ৭০% বা বেশি হলে ১টা, না হলে ২টা ক্যারিয়ার দেখাও
+      setResult(top3[0].probability >= 70 ? [top3[0]] : [top3[0], top3[1]]);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -332,6 +372,24 @@ export default function CareerPath() {
                 <p><strong className="text-white">Domain:</strong> {formData.domain || "N/A"}</p>
                 <p><strong className="text-white">Goal & Focus:</strong> {formData.careerGoal} | {formData.focus}</p>
               </div>
+
+              {/* ===== নতুন: error ও রেজাল্ট দেখানোর অংশ ===== */}
+              {error && <p className="text-sm text-red-400">{error}</p>}
+
+              {result && (
+                <div className="rounded-xl border border-[#7775D6] bg-gray-800/60 p-4 space-y-2">
+                  <h4 className="text-white font-semibold">Your Suggested Career Path</h4>
+                  {result.map((r, i) => (
+                    <div key={r.career} className="flex items-center justify-between text-sm text-gray-100">
+                      <span>{i + 1}. {r.career}</span>
+                      <span className="text-[#E935C1] font-semibold">{r.probability}%</span>
+                    </div>
+                  ))}
+                  <p className="text-xs text-gray-400 pt-2">
+                    এটি একটি AI-ভিত্তিক পরামর্শ, চূড়ান্ত সিদ্ধান্ত নয়।
+                  </p>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -368,12 +426,13 @@ export default function CareerPath() {
           ) : (
              <button
               type="button"
-              onClick={() => alert(JSON.stringify(formData, null, 2))}
-              className="relative inline-flex items-center cursor-pointer justify-center p-[1.5px] rounded-full group overflow-hidden"
+              onClick={handleSubmit}
+              disabled={loading || !isCurrentStepValid()}
+              className="relative inline-flex items-center cursor-pointer justify-center p-[1.5px] rounded-full group overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <span className="absolute inset-0 bg-linear-to-r from-[#7775D6] to-[#E935C1] rounded-full"></span>
               <span className="relative inline-flex items-center gap-2 bg-[#0b0f19]/90 backdrop-blur-md text-white px-6 py-2.5 rounded-full text-sm font-semibold">
-                Generate AI Roadmap
+                {loading ? "Analyzing..." : "Generate AI Roadmap"}
               </span>
             </button>
           )}
