@@ -9,7 +9,7 @@ import Link from 'next/link'
 const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Courses', href: '/courses' },
-  { name: 'Career Paths', href: '/careerpath' },
+  { name: 'Career Paths', href: '/careerPath-refactor' },
   { name: 'Features', href: '/feature' },
 
   { name: 'AI Assessment', href: '/ai-assessment' },
