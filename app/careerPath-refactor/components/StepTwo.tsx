@@ -10,9 +10,9 @@ type Props = {
 export default function StepTwo({ formData, setFormData, domains }: Props) {
   return (
     <div className="w-full min-w-0 max-w-full overflow-hidden animate-in fade-in slide-in-from-right-4 duration-500 space-y-5">
-      <div className="flex items-center gap-2.5 sm:gap-3 text-lg sm:text-xl font-medium text-white min-w-0">
+      <div className="flex items-center gap-2.5 sm:gap-3 text-base md:text-xl font-medium text-white min-w-0">
         <Code2 className="text-[#7775D6] w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-        <h3 className="min-w-0 break-words">Areas of Interest & Micro-Domains</h3>
+        <h3 className="min-w-0 wrap-break-word">Areas of Interest & Micro-Domains</h3>
       </div>
 
       <div className="w-full min-w-0">

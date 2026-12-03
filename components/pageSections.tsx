@@ -24,7 +24,7 @@ export default function PageSections() {
           />
         </div>
 
-        <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+        <div className="mx-auto max-w-2xl pt-32 pb-20 sm:py-48 lg:py-56">
 
           <div className="text-center ">
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-balance text-white md:text-7xl">
@@ -38,7 +38,7 @@ export default function PageSections() {
             </div> */}
 
 
-            <Link href={"/careerpath"} className="font-open relative inline-flex items-center justify-center p-[1.5px] rounded-full mt-6 group overflow-hidden duration-300 hover:shadow-lg shadow-mauve-600">
+            <Link href={"/careerPath-refactor"} className="font-open relative inline-flex items-center justify-center p-[1.5px] rounded-full mt-6 group overflow-hidden duration-300 hover:shadow-lg shadow-mauve-600">
               <span className="absolute inset-0 bg-linear-to-r from-[#7775D6] to-[#E935C1] rounded-full"></span>
               <span className="absolute inset-0 bg-linear-to-r from-[#7775D6]/30 to-[#E935C1]/30 blur-md rounded-full group-hover:blur-lg transition-all duration-300"></span>
               <span className="relative inline-flex items-center gap-2 bg-[#0b0f19]/80 backdrop-blur-md text-white px-6 sm:px-16 py-3 rounded-full sm:text-2xl font-medium transition-all duration-300 group-hover:bg-[#0b0f19]/60">
