@@ -8,9 +8,10 @@ import Link from 'next/link'
 
 const navigation = [
   { name: 'Home', href: '/' },
-  { name: 'Features', href: '/feature' },
-  { name: 'Career Paths', href: '/careerpath' },
   { name: 'Courses', href: '/courses' },
+  { name: 'Career Paths', href: '/careerpath' },
+  { name: 'Features', href: '/feature' },
+
   { name: 'AI Assessment', href: '/ai-assessment' },
 ]
 
@@ -42,8 +43,8 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${isScrolled
-          ? 'bg-[#0b0f19]/80 backdrop-blur-md shadow-lg py-0'
-          : 'bg-transparent py-4'
+        ? 'bg-[#0b0f19]/80 backdrop-blur-md shadow-lg py-0'
+        : 'bg-transparent py-4'
         }`}
     >
       <nav aria-label="Global" className="flex items-center justify-between p-6 lg:px-8 font-open">

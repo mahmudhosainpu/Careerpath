@@ -9,6 +9,17 @@ const bannerImage = "/banner.jpg";
 
 export default function Courses() {
   const courses = [
+   
+   {
+      id: "web-development-full-course",
+      title: "Web Development Full Course",
+      category: "Web Development",
+      description:
+        "Complete Web Development course in Bangla by Hablu Programmer covering core web fundamentals, environment setup, and HTML.",
+      imageUrl: bannerImage,
+      buttonText: "Watch Playlist",
+    },
+   
     {
       id: "dsa-mastery", // ID text আকারে দিলাম রাউটিং এর সুবিধার জন্য
       title: "Mastering Data Structures & Algorithms",
@@ -17,6 +28,7 @@ export default function Courses() {
       imageUrl: bannerImage,
       buttonText: "Watch Playlist"
     },
+    
     {
       id: "mern-stack",
       title: "Full-Stack MERN Development",
@@ -61,7 +73,7 @@ export default function Courses() {
 
   return (
     <div className="relative isolate pt-30 pb-20 md:pt-40 md:pb-32 font-open min-h-screen bg-[#0b0f19] py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      
+
       {/* Background Glowing Gradient */}
       <div
         aria-hidden="true"
@@ -91,17 +103,17 @@ export default function Courses() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {courses.map((course) => (
-            <div 
-              key={course.id} 
+          {courses.map( ( course ) => (
+            <div
+              key={course.id}
               className="bg-[#0f172a] border border-gray-800/60 rounded-xl overflow-hidden hover:border-[#7775D6]/50 hover:shadow-[0_0_30px_rgba(119,117,214,0.1)] transition-all duration-300 flex flex-col h-full group"
             >
               {/* Image Section */}
               <div className="p-6 pb-0">
                 <div className="relative aspect-video w-full rounded-lg overflow-hidden bg-gray-900 border border-gray-800">
-                    <div className="absolute inset-0 flex items-center justify-center text-gray-600 font-medium z-0">
-                        Image Loading...
-                    </div>
+                  <div className="absolute inset-0 flex items-center justify-center text-gray-600 font-medium z-0">
+                    Image Loading...
+                  </div>
                   <Image
                     src={course.imageUrl}
                     alt={course.title}
@@ -109,7 +121,7 @@ export default function Courses() {
                     unoptimized
                     className="object-cover relative z-10 transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    onError={(e) => {
+                    onError={( e ) => {
                       const target = e.target as HTMLImageElement;
                       target.style.display = 'none';
                     }}
@@ -131,20 +143,20 @@ export default function Courses() {
                 <p className="text-sm text-gray-400 leading-relaxed mb-8 grow line-clamp-4">
                   {course.description}
                 </p>
-                
+
                 {/* Button Section - Changed link to point to dynamic route */}
                 <div className="w-full mt-auto text-center">
-                    <Link 
+                  <Link
                     href={`/courses/${course.id}`}
                     className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border border-gray-600 text-gray-300 hover:text-white hover:border-[#7775D6] hover:bg-[#7775D6]/10 transition-all duration-300 text-sm font-medium w-full sm:w-auto"
-                    >
+                  >
                     <PlayCircle className="w-4 h-4" />
                     {course.buttonText}
-                    </Link>
+                  </Link>
                 </div>
               </div>
             </div>
-          ))}
+          ) )}
         </div>
       </div>
     </div>

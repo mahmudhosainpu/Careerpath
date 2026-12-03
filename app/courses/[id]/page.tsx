@@ -8,6 +8,35 @@ import { useParams } from "next/navigation";
 // Local Database for all 6 courses
 // You can easily replace the 'id' fields below with your own YouTube video IDs later
 const coursesDB: Record<string, any> = {
+
+  "web-development-full-course": {
+    title: "Web Development Full Course",
+    description: "Complete Web Development course in Bangla by Hablu Programmer covering core web fundamentals, environment setup, and HTML.",
+    videos: [
+      {
+        id: "cc15nktdXjI",
+        title: "00. Environment Setup | Complete Web Development Course with Hablu Programmer | Bangla",
+        duration: "09:50"
+      },
+      {
+        id: "YdoZmglzFv4",
+        title: "20. HTML Form Tag 01 | Complete Web Development Course with Hablu Programmer | Bangla",
+        duration: "10:20"
+      },
+      {
+        id: "b4Rlq3KTSik",
+        title: "HTML5 Tutorial || HTML Crash Course Bangla - এক টিউটোরিয়ালে HTML শিখুন",
+        duration: "160:26"
+      },
+      {
+        id: "PB_FEJddfIA",title: "2023 সালে Web Developer হওয়ার মাস্টার প্লান 😍| How To Become A Web Developer 2023 |",duration: "14:37"
+      },
+      {
+        id: "3VcmZ3anN1I",title: "Freelancing এর শুরুটা হোক এখান থেকে | Web Development 100% Free Course", duration: "12:55"
+      }
+    ]
+  },
+
   "dsa-mastery": {
     title: "Mastering Data Structures & Algorithms",
     description: "Ace your coding interviews at top tech companies by mastering essential data structures.",
@@ -19,6 +48,7 @@ const coursesDB: Record<string, any> = {
       { id: "shs0KM3wKv8", title: "5. Dynamic Programming Fundamentals", duration: "55:00" },
     ]
   },
+
   "mern-stack": {
     title: "Full-Stack MERN Development",
     description: "Build complete, production-ready web applications from scratch using modern tech stacks.",
@@ -79,13 +109,13 @@ const coursesDB: Record<string, any> = {
 export default function CourseVideoPage() {
   const params = useParams();
   const courseId = params.id as string;
-  
+
   // Fetch course data based on the URL parameter
   const courseData = coursesDB[courseId];
-  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const [activeVideoIndex, setActiveVideoIndex] = useState( 0 );
 
   // Handle case where course is not found
-  if (!courseData) {
+  if ( !courseData ) {
     return (
       <div className="min-h-screen bg-[#0b0f19] flex flex-col items-center justify-center p-4">
         <AlertCircle className="w-16 h-16 text-[#E935C1] mb-4" />
@@ -102,7 +132,7 @@ export default function CourseVideoPage() {
 
   return (
     <div className="relative isolate pt-24 pb-20 md:pt-32 md:pb-32 font-open min-h-screen bg-[#0b0f19] px-4 sm:px-6 lg:px-8 overflow-hidden">
-      
+
       {/* Background Glowing Gradient */}
       <div
         aria-hidden="true"
@@ -118,11 +148,11 @@ export default function CourseVideoPage() {
       </div>
 
       <div className="max-w-7xl mx-auto w-full relative z-10">
-        
+
         {/* Top Navigation */}
         <div className="mb-8">
-          <Link 
-            href="/courses" 
+          <Link
+            href="/courses"
             className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors mb-4"
           >
             <ChevronLeft className="w-4 h-4" /> Back to Courses
@@ -134,7 +164,7 @@ export default function CourseVideoPage() {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
-          
+
           {/* Left Side: Video Player (Main Focus) */}
           <div className="w-full lg:w-2/3">
             <div className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden shadow-2xl">
@@ -172,18 +202,17 @@ export default function CourseVideoPage() {
                   {courseData.videos.length} videos available
                 </div>
               </div>
-              
+
               {/* Scrollable Video List */}
               <div className="flex-1 overflow-y-auto p-3 space-y-2 custom-scrollbar">
-                {courseData.videos.map((video: any, index: number) => (
+                {courseData.videos.map( ( video: any, index: number ) => (
                   <button
                     key={video.id}
-                    onClick={() => setActiveVideoIndex(index)}
-                    className={`w-full text-left p-3 rounded-xl transition-all duration-200 flex gap-3 items-start group ${
-                      activeVideoIndex === index 
-                        ? "bg-[#7775D6]/20 border border-[#7775D6]/50 shadow-[0_0_15px_rgba(119,117,214,0.1)]" 
+                    onClick={() => setActiveVideoIndex( index )}
+                    className={`w-full text-left p-3 rounded-xl transition-all duration-200 flex gap-3 items-start group ${activeVideoIndex === index
+                        ? "bg-[#7775D6]/20 border border-[#7775D6]/50 shadow-[0_0_15px_rgba(119,117,214,0.1)]"
                         : "bg-gray-800/30 hover:bg-gray-800 border border-gray-800/50 hover:border-gray-700"
-                    }`}
+                      }`}
                   >
                     <div className="mt-1 shrink-0">
                       {activeVideoIndex === index ? (
@@ -203,7 +232,7 @@ export default function CourseVideoPage() {
                       </p>
                     </div>
                   </button>
-                ))}
+                ) )}
               </div>
             </div>
           </div>
