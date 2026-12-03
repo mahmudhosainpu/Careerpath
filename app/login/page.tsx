@@ -2,23 +2,69 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import {signIn} from "next-auth/react"
 import { Mail, Lock, ArrowRight } from "lucide-react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Login logic will go here
-    console.log("Login attempted with:", email, password);
-  };
+
+  
+const handleLogin = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  setError("");
+  setLoading(true);
+
+  try {
+    const result = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+      callbackUrl: "/",
+    });
+
+    if (result?.error) {
+      setError("Invalid email or password.");
+      return;
+    }
+
+    if (result?.ok) {
+      window.location.href = result.url || "/";
+    } else {
+      setError("Login failed. Please try again.");
+    }
+
+  } catch (error) {
+    console.error("Login error:", error);
+    setError("Something went wrong.");
+  } finally {
+    setLoading(false);
+  }
+};
+
+ // Google Login
+ const handleGoogleLogin = async () => {
+  await signIn("google", {
+    redirectTo: "/",
+  });
+};
+
+// GitHub Login
+const handleGitHubLogin = async () => {
+  await signIn("github", {
+    redirectTo: "/",
+  });
+};
 
   return (
     <div className="relative isolate pt-24 pb-20 md:pt-32 md:pb-32 font-open 
     min-h-screen bg-[#0b0f19] px-4 sm:px-6 lg:px-8 flex items-center 
     justify-center overflow-hidden">
-
+     
       {/* Background Glowing Gradient */}
       <div
         aria-hidden="true"
@@ -54,11 +100,18 @@ export default function LoginPage() {
           <p className="text-sm text-gray-400">
             Sign in to continue your career journey
           </p>
+
+          {loading && <p>loading...</p> }
+          { error && <p className="text-red-300 capitalize">
+            Please enter correct email and password
+            </p> 
+          }
+
         </div>
 
         {/* Social Logins */}
         <div className="space-y-3 mb-8">
-          <button className="cursor-pointer w-full flex items-center 
+          <button onClick={handleGitHubLogin} className="cursor-pointer w-full flex items-center 
           justify-center gap-3 bg-gray-800/50 hover:bg-gray-700/50 border 
           border-gray-700 text-white rounded-lg px-4 py-3 text-sm 
           font-medium transition-colors">
@@ -72,7 +125,7 @@ export default function LoginPage() {
             </svg>
             Continue with GitHub
           </button>
-          <button className="cursor-pointer w-full flex items-center justify-center gap-3 bg-gray-800/50 hover:bg-gray-700/50 border border-gray-700 text-white rounded-lg px-4 py-3 text-sm font-medium transition-colors">
+          <button onClick={handleGoogleLogin} className="cursor-pointer w-full flex items-center justify-center gap-3 bg-gray-800/50 hover:bg-gray-700/50 border border-gray-700 text-white rounded-lg px-4 py-3 text-sm font-medium transition-colors">
             <svg className="w-5 h-5 text-gray-300" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
               <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />

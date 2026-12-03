@@ -9,6 +9,7 @@ export async function POST(request: Request) {
 
     const { name, email, password, age } = await request.json();
 
+
     // Check existing user
     const existingUser = await User.findOne({ email });
 

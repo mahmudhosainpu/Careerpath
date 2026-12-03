@@ -10,23 +10,60 @@ export default function RegisterPage() {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false)
 
-    const handleRegister = (e: React.FormEvent) => {
+    const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
         setError("");
+        setLoading(true)
 
         if (password !== confirmPassword) {
             setError("Passwords do not match!");
             return;
         }
+       
 
-        // Registration logic will go here
-        console.log("Registration attempted with:", { name, email, password });
+        try {
+            const response = await fetch("/api/register", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  name,
+                  email,
+                  password,
+                }),
+              });
+
+              const data = await response.json();
+              if (!response.ok) {
+                setError(data.message || "Registration failed");
+                return;
+              }
+
+              setName("");
+              setEmail("");
+              setPassword("");
+        
+              setTimeout(() => {
+                window.location.href = "/login";
+              }, 1000);
+        
+        } catch (error) {
+            setError("Something went wrong. Please try again.");
+        }finally{
+            setLoading(false)
+        }
+
+        
+
+       
     };
 
     return (
         <div className="relative isolate pt-24 pb-20 md:pt-32 md:pb-32 font-open min-h-screen bg-[#0b0f19] px-4 sm:px-6 lg:px-8 flex items-center justify-center overflow-hidden">
-
+            {loading && <p>loading...</p> }
             {/* Background Glowing Gradient */}
             <div
                 aria-hidden="true"
