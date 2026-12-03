@@ -11,7 +11,7 @@ type Props = {
 export default function StepThree({ formData, setFormData, careerGoals, focusAreas }: Props) {
   return (
     <div className="animate-in fade-in slide-in-from-right-4 duration-500 space-y-6">
-      <div className="flex items-center gap-3 text-xl font-medium text-white">
+      <div className="flex items-center gap-3 text-base md:text-xl font-medium text-white">
         <Briefcase className="text-[#E935C1]" />
         <h3>Career Goals & Learning Focus</h3>
       </div>

@@ -72,7 +72,7 @@ export default function Courses() {
   ];
 
   return (
-    <div className="relative isolate pt-30 pb-20 md:pt-40 md:pb-32 font-open min-h-screen bg-[#0b0f19] py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div className="relative isolate pt-20 md:pb-20 lg:pt-40 lg:pb-32 font-open min-h-screen bg-[#0b0f19] py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
 
       {/* Background Glowing Gradient */}
       <div
@@ -98,7 +98,7 @@ export default function Courses() {
             Recommended <span className="text-transparent bg-clip-text bg-linear-to-r from-[#7775D6] to-[#E935C1]">Tech Courses</span>
           </h1>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            Master the most demanded skills in the tech industry. Selected courses to boost your software engineering career.
+            Master the most demanded skills in the tech industry. Selected courses to boost your Engineering career.
           </p>
         </div>
 

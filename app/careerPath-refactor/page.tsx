@@ -189,7 +189,7 @@ export default function CareerPath() {
         {/* Header & Progress */}
         <div className="mb-10 border-b border-gray-700 pb-4 sm:pb-8 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h2 className="text-[26px] sm:text-3xl font-semibold tracking-tight text-white md:text-4xl">
+            <h2 className="text-[24px] sm:text-3xl font-semibold tracking-tight text-white md:text-4xl">
               Tech Career Assessment
             </h2>
             <p className="mt-2 sm:text-lg text-gray-300">
