@@ -4,10 +4,23 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, PlayCircle, Clock, AlertCircle } from "lucide-react";
 import { useParams } from "next/navigation";
+import { coursePlaylists } from "@/lib/coursePlaylists";
+
+type CourseVideo = {
+  id: string;
+  title: string;
+  duration: string;
+};
+
+type VideoCourse = {
+  title: string;
+  description: string;
+  videos: CourseVideo[];
+};
 
 // Local Database for all 6 courses
 // You can easily replace the 'id' fields below with your own YouTube video IDs later
-const coursesDB: Record<string, any> = {
+const coursesDB: Partial<Record<string, VideoCourse>> = {
 
   "web-development-full-course": {
     title: "Web Development Full Course",
@@ -111,11 +124,11 @@ export default function CourseVideoPage() {
   const courseId = params.id as string;
 
   // Fetch course data based on the URL parameter
-  const courseData = coursesDB[courseId];
+  const course = coursesDB[courseId] ?? coursePlaylists.find((item) => item.id === courseId);
   const [activeVideoIndex, setActiveVideoIndex] = useState( 0 );
 
   // Handle case where course is not found
-  if ( !courseData ) {
+  if ( !course ) {
     return (
       <div className="min-h-screen bg-[#0b0f19] flex flex-col items-center justify-center p-4">
         <AlertCircle className="w-16 h-16 text-[#E935C1] mb-4" />
@@ -128,7 +141,7 @@ export default function CourseVideoPage() {
     );
   }
 
-  const activeVideo = courseData.videos[activeVideoIndex];
+  const isPlaylistCourse = "playlistId" in course;
 
   return (
     <div className="relative isolate pt-24 pb-20 md:pt-32 md:pb-32 font-open min-h-screen bg-[#0b0f19] px-4 sm:px-6 lg:px-8 overflow-hidden">
@@ -158,9 +171,9 @@ export default function CourseVideoPage() {
             <ChevronLeft className="w-4 h-4" /> Back to Courses
           </Link>
           <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-            {courseData.title}
+            {course.title}
           </h1>
-          <p className="text-gray-400 mt-2 text-sm">{courseData.description}</p>
+          <p className="text-gray-400 mt-2 text-sm">{course.description}</p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
@@ -171,8 +184,12 @@ export default function CourseVideoPage() {
               <div className="relative w-full aspect-video bg-black">
                 {/* YouTube Iframe Embed */}
                 <iframe
-                  src={`https://www.youtube.com/embed/${activeVideo.id}?autoplay=1&rel=0`}
-                  title="YouTube video player"
+                  src={
+                    isPlaylistCourse
+                      ? `https://www.youtube.com/embed/videoseries?list=${course.playlistId}&autoplay=1&rel=0`
+                      : `https://www.youtube.com/embed/${course.videos[activeVideoIndex].id}?autoplay=1&rel=0`
+                  }
+                  title={isPlaylistCourse ? course.playlistTitle : "YouTube video player"}
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -180,13 +197,29 @@ export default function CourseVideoPage() {
                 ></iframe>
               </div>
               <div className="p-6">
-                <h2 className="text-xl font-bold text-white mb-2">{activeVideo.title}</h2>
-                <div className="flex items-center gap-4 text-sm text-gray-400">
-                  <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {activeVideo.duration}</span>
-                  <span className="bg-gray-800 px-3 py-1 rounded-full text-xs font-medium border border-gray-700">
-                    Video {activeVideoIndex + 1} of {courseData.videos.length}
-                  </span>
-                </div>
+                {isPlaylistCourse ? (
+                  <>
+                    <h2 className="text-xl font-bold text-white mb-2">{course.playlistTitle}</h2>
+                    <Link
+                      href={`https://www.youtube.com/playlist?list=${course.playlistId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-[#b8b7ff] hover:text-white"
+                    >
+                      Open playlist on YouTube
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <h2 className="text-xl font-bold text-white mb-2">{course.videos[activeVideoIndex].title}</h2>
+                    <div className="flex items-center gap-4 text-sm text-gray-400">
+                      <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {course.videos[activeVideoIndex].duration}</span>
+                      <span className="bg-gray-800 px-3 py-1 rounded-full text-xs font-medium border border-gray-700">
+                        Video {activeVideoIndex + 1} of {course.videos.length}
+                      </span>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -199,40 +232,52 @@ export default function CourseVideoPage() {
                   <PlayCircle className="w-5 h-5 text-[#E935C1]" /> Course Playlist
                 </h3>
                 <div className="mt-2 text-xs text-gray-400">
-                  {courseData.videos.length} videos available
+                  {isPlaylistCourse ? "Full YouTube playlist" : `${course.videos.length} videos available`}
                 </div>
               </div>
 
               {/* Scrollable Video List */}
               <div className="flex-1 overflow-y-auto p-3 space-y-2 custom-scrollbar">
-                {courseData.videos.map( ( video: any, index: number ) => (
-                  <button
-                    key={video.id}
-                    onClick={() => setActiveVideoIndex( index )}
-                    className={`w-full text-left p-3 rounded-xl transition-all duration-200 flex gap-3 items-start group ${activeVideoIndex === index
-                        ? "bg-[#7775D6]/20 border border-[#7775D6]/50 shadow-[0_0_15px_rgba(119,117,214,0.1)]"
-                        : "bg-gray-800/30 hover:bg-gray-800 border border-gray-800/50 hover:border-gray-700"
-                      }`}
+                {isPlaylistCourse ? (
+                  <Link
+                    href={`https://www.youtube.com/playlist?list=${course.playlistId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-3 rounded-xl border border-gray-800/50 bg-gray-800/30 p-4 text-sm text-gray-300 transition-colors hover:border-[#7775D6]/50 hover:bg-gray-800 hover:text-white"
                   >
-                    <div className="mt-1 shrink-0">
-                      {activeVideoIndex === index ? (
-                        <PlayCircle className="w-5 h-5 text-[#E935C1] animate-pulse" />
-                      ) : (
-                        <span className="text-gray-500 text-xs font-medium w-5 h-5 flex items-center justify-center rounded-full bg-gray-800 group-hover:bg-gray-700 transition-colors">
-                          {index + 1}
-                        </span>
-                      )}
-                    </div>
-                    <div>
-                      <p className={`text-sm font-medium line-clamp-2 leading-snug ${activeVideoIndex === index ? "text-white" : "text-gray-300 group-hover:text-white transition-colors"}`}>
-                        {video.title}
-                      </p>
-                      <p className="text-xs text-gray-500 mt-1.5 flex items-center gap-1">
-                        <Clock className="w-3 h-3" /> {video.duration}
-                      </p>
-                    </div>
-                  </button>
-                ) )}
+                    <PlayCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#E935C1]" />
+                    <span>{course.playlistTitle}<span className="mt-2 block text-xs text-gray-500">Open the complete playlist on YouTube</span></span>
+                  </Link>
+                ) : (
+                  course.videos.map((video, index) => (
+                    <button
+                      key={video.id}
+                      onClick={() => setActiveVideoIndex(index)}
+                      className={`w-full text-left p-3 rounded-xl transition-all duration-200 flex gap-3 items-start group ${activeVideoIndex === index
+                          ? "bg-[#7775D6]/20 border border-[#7775D6]/50 shadow-[0_0_15px_rgba(119,117,214,0.1)]"
+                          : "bg-gray-800/30 hover:bg-gray-800 border border-gray-800/50 hover:border-gray-700"
+                        }`}
+                    >
+                      <div className="mt-1 shrink-0">
+                        {activeVideoIndex === index ? (
+                          <PlayCircle className="w-5 h-5 text-[#E935C1] animate-pulse" />
+                        ) : (
+                          <span className="text-gray-500 text-xs font-medium w-5 h-5 flex items-center justify-center rounded-full bg-gray-800 group-hover:bg-gray-700 transition-colors">
+                            {index + 1}
+                          </span>
+                        )}
+                      </div>
+                      <div>
+                        <p className={`text-sm font-medium line-clamp-2 leading-snug ${activeVideoIndex === index ? "text-white" : "text-gray-300 group-hover:text-white transition-colors"}`}>
+                          {video.title}
+                        </p>
+                        <p className="text-xs text-gray-500 mt-1.5 flex items-center gap-1">
+                          <Clock className="w-3 h-3" /> {video.duration}
+                        </p>
+                      </div>
+                    </button>
+                  ))
+                )}
               </div>
             </div>
           </div>
