@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PlayCircle, BookOpen } from "lucide-react";
+import { coursePlaylists } from "@/lib/coursePlaylists";
 
 const bannerImage = "/banner.jpg";
 
@@ -68,7 +69,8 @@ export default function Courses() {
       description: "Take your React skills to the next level. Build scalable, SEO-friendly, and highly performant enterprise applications using Next.js and TypeScript.",
       imageUrl: bannerImage,
       buttonText: "Watch Playlist"
-    }
+    },
+    ...coursePlaylists,
   ];
 
   return (
